@@ -288,13 +288,15 @@ const highlights = photos.filter(photo => photo.hasAttribute('data-highlight'))
 const rotation = tour.querySelector('.rotation')
 const counter = tour.querySelector('[aria-live]')
 let playing = !reducedMotion.matches
+let tourVisible = true
 let slideTimer
 let highlightIndex = 0
 let viewing = photos
 let current = 0
 
 function displayPhoto(image, photo) {
-  image.src = photo.href
+  // Only request the full image when the guest opens the viewer.
+  image.src = image === featured.querySelector('img') ? photo.querySelector('img').src : photo.href
   image.alt = photo.querySelector('img').alt
   if (!reducedMotion.matches) {
     image.animate([{opacity: .55}, {opacity: 1}], {duration: 280})
@@ -312,7 +314,7 @@ function stepTour(step) {
 
 function scheduleSlide() {
   clearTimeout(slideTimer)
-  if (playing && !document.hidden && !viewer.open && !album.open) {
+  if (playing && tourVisible && !document.hidden && !viewer.open && !album.open) {
     slideTimer = setTimeout(() => stepTour(1), 4000)
   }
 }
@@ -331,6 +333,12 @@ tour.addEventListener('focusin', event => {
 })
 reducedMotion.addEventListener('change', () => setPlaying(!reducedMotion.matches))
 document.addEventListener('visibilitychange', scheduleSlide)
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    tourVisible = entry.isIntersecting
+    scheduleSlide()
+  }).observe(tour)
+}
 setPlaying(playing)
 
 function showPhoto(index) {

@@ -207,7 +207,7 @@ h1 em { font-weight: 500; color: var(--clay) }
 .photo-link { display: block; height: 100%; cursor: zoom-in }
 .frame .photo-link, .large { touch-action: pan-y pinch-zoom }
 .frame img { object-position: center 45% }
-.frame img[src$="/38.webp"] { object-position: 8% center }
+.frame img[src$="/38-thumb.webp"] { object-position: 8% center }
 .frame .photo-link:focus-visible, .gallery .photo-link:focus-visible { outline-offset: -5px; outline-color: white }
 .tour-tools {
   display: flex;
