@@ -480,12 +480,28 @@ h1 em { font-weight: 500; color: var(--clay) }
 }
 #rates h2, #location h2 { font-size: clamp(33px,3.3vw,42px); margin-bottom: 15px }
 .prices, .platforms { display: flex; flex-wrap: wrap; align-items: center }
-.platforms a { display:inline-flex; align-items:center; min-height: 36px }
 .prices p { font-size: 14px; padding-right: 35px }
 .prices p + p { padding: 0 0 0 35px; border-left: 1px solid var(--border) }
 .prices strong { display:block; font:600 33px/1.25 var(--display); color: var(--wine) }
-.platforms { gap: 2px 16px; font-size: 14px; margin-top: 10px }
-.platforms a { color: var(--clay); font-weight: 600 }
+.platforms { gap: 8px; font-size: 14px; margin-top: 14px }
+.platforms span { margin-right: 5px }
+.platforms a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 13px;
+  color: var(--wine);
+  font-weight: 600;
+  background: #fff7ef;
+  border: 1px solid #d9af9b;
+  border-radius: 10px;
+  transition: background .2s, border-color .2s;
+}
+.platforms a:is(:hover,:focus-visible,:active) {
+  background: var(--tint);
+  border-color: var(--clay);
+}
 
 #location { --inset: clamp(22px,2.4vw,34px); display: grid; grid-template-columns: 36% 1fr; align-items: start; gap: 6%; padding: 56px 0 }
 #location h2 { margin-top: 6px }
@@ -500,14 +516,35 @@ h1 em { font-weight: 500; color: var(--clay) }
 .places { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:24px 0 0 }
 .place { text-align:center; display: flex; flex-direction: column; align-items: center }
 .place > span:last-child { flex: 1; display: flex; flex-direction: column }
-.place small { margin-top: auto }
 .place .arch { width: 100% }
 .arch { display:block; overflow:hidden; border-radius:100px 100px 6px 6px; max-width:165px; aspect-ratio:1.12; margin:0 auto 13px }
 .wind-palace { object-position:32% center }
 .place strong { display:block; font:600 clamp(19px,1.8vw,24px)/1.2 var(--display) }
 .place em { display:block; font:500 italic 18px/1.2 var(--display); color:var(--soft); margin:4px 0 8px }
-.place small { color:var(--clay); font-weight:600 }
-.place:hover small { text-decoration: underline }
+.place small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: auto;
+  gap: 4px 8px;
+  color: var(--soft);
+  font-size: 13px;
+}
+.route {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--clay);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.route svg { width: 15px; height: 15px }
+.place:is(:hover,:focus-visible,:active) .route { color: var(--wine); text-decoration-thickness: 2px }
+@media(max-width:560px) {
+  .place small { justify-content: flex-start }
+}
 .attribution { text-align: right; color: var(--soft); font-size: 12px }
 .attribution > button { padding: 6px 0 }
 #credits {
@@ -650,6 +687,13 @@ body:has(dialog[open]) { overflow: hidden }
   .gallery figcaption { font-size: 20px; padding-bottom: 12px }
   .gallery small { display: none }
 }
+@media(max-width:1050px) {
+  .platforms span { flex-basis: 100% }
+}
+@media(max-width:560px) {
+  .platforms { gap: 6px }
+  .platforms a { flex: 1 0 auto; padding-inline: 7px; font-size: 13px }
+}
 @media(max-width:820px) {
   .frame { aspect-ratio:.91 }
   .actions { gap: 16px }
@@ -685,7 +729,7 @@ body:has(dialog[open]) { overflow: hidden }
   .gallery { grid-template-columns: repeat(2,1fr); margin: 18px 0 22px }
   #rates, .arrival { grid-template-columns:1fr }
   #rates { padding-block: 30px; gap: 28px }
-  .platforms span { flex-basis: 100% }
+
   .host { align-items:flex-start; flex-direction:column; gap:14px }
   .shortcuts:not([hidden]) {
     position:fixed;
