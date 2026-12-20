@@ -166,8 +166,7 @@ header {
 #navigation .review-link { display: inline-flex; align-items: center; gap: 6px }
 .review-link svg, .contacts .review-link svg { color: #a95423; fill: #f9dbad }
 #navigation .review-link svg { width: 18px; height: 18px }
-.plan { position: relative; gap: 8px }
-.plan svg { width: 16px; height: 16px }
+.plan { position: relative }
 .plan::after {
   content: "";
   position: absolute;
@@ -434,23 +433,6 @@ h1 em { font-weight: 500; color: var(--clay) }
 .gallery figure, .tile { border-radius: 15px; overflow: hidden; margin: 0; position: relative; background: var(--tint) }
 .gallery figure { aspect-ratio: 1.32; min-width: 0 }
 .gallery .photo-link { position: absolute; inset: 0 }
-.gallery .photo-link::after {
-  content: "↗";
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: var(--paper);
-  color: var(--wine);
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity .2s, transform .2s;
-}
-.gallery .photo-link:is(:hover,:focus-visible)::after { opacity: 1; transform: translateY(0) }
 .gallery a[href$="36.webp"] img { object-position: 50% 58% }
 .gallery figcaption, .tile span {
   position: absolute;
@@ -732,7 +714,7 @@ body:has(dialog[open]) { overflow: hidden }
   .brand { font-size:22px; gap:5px }
   .brand small { font-size:8px }
   .mark { width:34px; height:34px }
-  .plan { font-size: 13px; gap: 4px }
+  .plan { font-size: 13px }
   .menu { width:34px }
   .masthead { gap:4px }
   #enquiry { --field-gap: 12px; padding-block: 12px }
@@ -769,7 +751,6 @@ body:has(dialog[open]) { overflow: hidden }
   .gallery figcaption { padding-inline: 9px; font-size: 18px }
   #album-title { font-size: 25px }
   .tile span { font-size: 15px; padding-inline: 7px }
-  .plan svg { display:none }
   #enquiry { --field-gap: 8px }
   #enquiry .button { font-size: 13px; gap: 4px; padding-inline: 4px }
 }
